@@ -3,7 +3,7 @@
  *
  * DTS 参数按 OpenWrt tvliving/openwrt-nss-edma 的
  * target/linux/qualcommax/dts/ipq5018-*.dts 推导：
- *   - machid / config_name 取自 ipq5018-mp03.1.dts 或 ipq5018-mp03.3.dts
+ *   - board ID / DT config 取自 ipq5018-mp03.1.dts 或 ipq5018-mp03.3.dts
  *   - 按键与 LED GPIO 取自对应机型 OpenWrt DTS
  *   - 分区表由 U-Boot 运行时从 MIBIB(SMEM) 读取，合并/stock 变体共用同一套
  *     GPIO/网口配置，区别在配套固件的分区布局（见 README）

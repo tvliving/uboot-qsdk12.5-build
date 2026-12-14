@@ -91,4 +91,34 @@ config TARGET_IPQ5018_JDCLOUD_AX3000
 	default n
     help
 	  Enable support for JDCloud AX3000 board
+
+config TARGET_IPQ5018_XIAOMI_AX3000T_V2_BIGPART
+    bool "Xiaomi AX3000T v2 (big partition) board support"
+	default n
+    help
+	  Enable support for Xiaomi AX3000T v2 (big partition) (big partition / stock MIBIB)
+
+config TARGET_IPQ5018_XIAOMI_AX6000_MERGED
+    bool "Xiaomi AX6000 (merged partition) board support"
+	default n
+    help
+	  Enable support for Xiaomi AX6000 (merged partition) (merged partition)
+
+config TARGET_IPQ5018_XIAOMI_AX6000_STOCK
+    bool "Xiaomi AX6000 (stock partition) board support"
+	default n
+    help
+	  Enable support for Xiaomi AX6000 (stock partition) (stock partition)
+
+config TARGET_IPQ5018_REDMI_AX5400_MERGED
+    bool "Redmi AX5400 (merged partition) board support"
+	default n
+    help
+	  Enable support for Redmi AX5400 (merged partition) (merged partition)
+
+config TARGET_IPQ5018_REDMI_AX5400_STOCK
+    bool "Redmi AX5400 (stock partition) board support"
+	default n
+    help
+	  Enable support for Redmi AX5400 (stock partition) (stock partition)
 endif

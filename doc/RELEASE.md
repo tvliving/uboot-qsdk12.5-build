@@ -3,6 +3,11 @@
 | 平台    | 设备                                   | 型号              | 备注                                            |
 | :------ | :------------------------------------- | :---------------- | :---------------------------------------------- |
 | IPQ53xx | Xiaomi BE3600 Pro (5/8 Ethernet ports) | xiaomi_be3600-pro | 该机型正式版可能有锁，若有锁则不要刷写此 U-Boot        |
+| IPQ50xx | Xiaomi AX3000T v2 (big partition)    | xiaomi_ax3000t-v2-bigpart | 大分区（原厂分区表 + 整片 UBI），LED 为 PWM，U-Boot 中仅保留电源灯 GPIO 示意 |
+| IPQ50xx | Xiaomi AX6000 (merged partition)     | xiaomi_ax6000-merged | 合并分区根文件系统（rootfs 覆盖整片 UBI 区） |
+| IPQ50xx | Xiaomi AX6000 (stock partition)      | xiaomi_ax6000-stock | 原厂双槽分区表（rootfs/rootfs_1） |
+| IPQ50xx | Redmi AX5400 (merged partition)      | redmi_ax5400-merged | 合并分区根文件系统（rootfs 覆盖整片 UBI 区） |
+| IPQ50xx | Redmi AX5400 (stock partition)       | redmi_ax5400-stock  | 原厂双槽分区表（rootfs/rootfs_1） |
 | IPQ60xx | AnySafe E1                             | anysafe_e1        | 待测试                                           |
 | IPQ60xx | Redmi AX5                              | redmi_ax5         | 待测试                                           |
 | IPQ60xx | Xiaomi AX1800                          | xiaomi_ax1800     | 待测试                                           |

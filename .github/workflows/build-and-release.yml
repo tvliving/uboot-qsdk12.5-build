@@ -27,6 +27,11 @@ on:
           - glinet_gl-ax1800
           - inseego_fg2000
           - jdcloud_ax3000
+          - xiaomi_ax3000t-v2-bigpart
+          - xiaomi_ax6000-merged
+          - xiaomi_ax6000-stock
+          - redmi_ax5400-merged
+          - redmi_ax5400-stock
           - jdcloud_re-cs-02
           - jdcloud_re-cs-06
           - jdcloud_re-cs-07

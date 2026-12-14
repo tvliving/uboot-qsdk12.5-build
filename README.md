@@ -41,6 +41,11 @@
 | IPQ50xx | CMCC RAX3000Q(Y)            | cmcc_rax3000q     | LAN3 口（靠近 Reset 键）不通 |
 | IPQ50xx | CUCC VS010                  | cucc_vs010        |                              |
 | IPQ50xx | JDCloud AX3000              | jdcloud_ax3000    | 所有网口都可以使用；无法启动 6.18 内核的固件 ([pmyy-wt/jdc_re-cs-03](https://github.com/pmyy-wt/jdc_re-cs-03/releases) 仓库 2026-07-27 及之后的固件) |
+| IPQ50xx | Xiaomi AX3000T v2 (big partition) | xiaomi_ax3000t-v2-bigpart | 大分区（原厂分区表 + 整片 UBI），LED 为 PWM，U-Boot 中仅保留电源灯 GPIO 示意 |
+| IPQ50xx | Xiaomi AX6000 (merged partition) | xiaomi_ax6000-merged | 合并分区根文件系统（rootfs 覆盖整片 UBI 区） |
+| IPQ50xx | Xiaomi AX6000 (stock partition) | xiaomi_ax6000-stock | 原厂双槽分区表（rootfs/rootfs_1） |
+| IPQ50xx | Redmi AX5400 (merged partition) | redmi_ax5400-merged | 合并分区根文件系统（rootfs 覆盖整片 UBI 区） |
+| IPQ50xx | Redmi AX5400 (stock partition) | redmi_ax5400-stock  | 原厂双槽分区表（rootfs/rootfs_1） |
 | IPQ53xx | JDCloud BE6500              | jdcloud_re-cs-06  |                              |
 | IPQ53xx | JDCloud ER2                 | jdcloud_re-cs-08  | 待测试；MAC 位置未明确       |
 | IPQ53xx | Xiaomi BE3600 Pro (5/8 Ethernet ports) | xiaomi_be3600-pro | 该机型正式版可能有锁，若有锁则不要刷写此 U-Boot |
@@ -155,6 +160,11 @@ sudo ./build.sh install_deps
     cmcc_rax3000q             CMCC RAX3000Q(Y)
     cucc_vs010                CUCC VS010
     jdcloud_ax3000            JDCloud AX3000
+    xiaomi_ax3000t-v2-bigpart    Xiaomi AX3000T v2 (big partition)
+    xiaomi_ax6000-merged         Xiaomi AX6000 (merged partition)
+    xiaomi_ax6000-stock          Xiaomi AX6000 (stock partition)
+    redmi_ax5400-merged          Redmi AX5400 (merged partition)
+    redmi_ax5400-stock           Redmi AX5400 (stock partition)
 
   ipq53xx:
     jdcloud_re-cs-06          JDCloud BE6500

@@ -51,6 +51,8 @@
 | IPQ53xx | Xiaomi BE3600 Pro (5/8 Ethernet ports) | xiaomi_be3600-pro | 该机型正式版可能有锁，若有锁则不要刷写此 U-Boot |
 | IPQ53xx | Xiaomi BE6500 Pro (stock partition) | xiaomi_be6500-pro-stock | 原厂默认双槽分区表（rootfs/rootfs_1） |
 | IPQ53xx | Xiaomi BE6500 Pro (merged partition) | xiaomi_be6500-pro-merged | 合并分区后大分区（rootfs 覆盖整片 UBI 区） |
+
+> Xiaomi BE6500 Pro 的分区表二进制见 [`mibib/`](mibib/README.md)：`mibib-xiaomi_be6500-pro-stock.bin`（真机原厂 29 项）与 `mibib-xiaomi_be6500-pro-merged.bin`（合并大分区 20 项），专属构建工作流为 `Build Xiaomi BE6500 Pro U-Boot`。
 | IPQ60xx | AnySafe E1                  | anysafe_e1        | 待测试                        |
 | IPQ60xx | CMIOT AX18                  | cmiot_ax18        |                              |
 | IPQ60xx | GL.iNet AX1800              | glinet_gl-ax1800  | 待测试                        |

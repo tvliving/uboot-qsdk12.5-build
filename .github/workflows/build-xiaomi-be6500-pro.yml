@@ -18,6 +18,7 @@ on:
       - 'u-boot-2016/arch/arm/dts/ipq5332-xiaomi_be6500-pro-*.dts'
       - 'u-boot-2016/configs/ipq5332_xiaomi_be6500_pro_*_defconfig'
       - '.github/workflows/build-xiaomi-be6500-pro.yml'
+      - 'mibib/mibib-xiaomi_be6500-pro-*.bin'
 
 permissions:
   actions: write
@@ -55,13 +56,23 @@ jobs:
         run: |
           set -euo pipefail
           DIR="./bin/${RELEASE_VERSION}"
+          cp mibib/mibib-xiaomi_be6500-pro-stock.bin \
+             "$DIR/mibib-xiaomi_be6500-pro-stock-${RELEASE_VERSION}.bin"
+          cp mibib/mibib-xiaomi_be6500-pro-merged.bin \
+             "$DIR/mibib-xiaomi_be6500-pro-merged-${RELEASE_VERSION}.bin"
           ls -lh "$DIR"
-          for f in uboot-ipq53xx-xiaomi_be6500-pro-stock-*.bin \
-                   uboot-ipq53xx-xiaomi_be6500-pro-merged-*.bin; do
-            test -s "$DIR/$f"
-            sz=$(stat -c%s "$DIR/$f")
-            echo "校验 $f: $sz bytes"
-            [ "$sz" -le 655360 ] || { echo "::error::$f 超过 APPSBL 分区 640KiB"; exit 1; }
+          for f in "$DIR"/uboot-ipq53xx-xiaomi_be6500-pro-stock-*.bin \
+                   "$DIR"/uboot-ipq53xx-xiaomi_be6500-pro-merged-*.bin; do
+            test -s "$f"
+            sz=$(stat -c%s "$f")
+            echo "校验 $(basename "$f"): $sz bytes"
+            [ "$sz" -le 655360 ] || { echo "::error::$(basename "$f") 超过 APPSBL 分区 640KiB"; exit 1; }
+          done
+          for f in "$DIR"/mibib-xiaomi_be6500-pro-*.bin; do
+            test -s "$f"
+            sz=$(stat -c%s "$f")
+            echo "校验 $(basename "$f"): $sz bytes"
+            [ "$sz" -eq 1048576 ] || { echo "::error::$(basename "$f") MIBIB 必须为 1048576 bytes"; exit 1; }
           done
 
       - name: 上传构建产物
@@ -81,5 +92,8 @@ jobs:
             Xiaomi BE6500 Pro（IPQ5332/AP-MI01.2，512MiB NAND）U-Boot：
             - `xiaomi_be6500-pro-stock`：原厂默认双槽分区（rootfs/rootfs_1）
             - `xiaomi_be6500-pro-merged`：合并分区后大分区（rootfs 覆盖整片 UBI 区）
+            - `mibib-xiaomi_be6500-pro-stock`：真机导出的原厂 0:MIBIB 分区表（29 项）
+            - `mibib-xiaomi_be6500-pro-merged`：合并分区 MIBIB（20 项，rootfs 0x01540000..0x20000000）
 
+            默认分区刷 `stock` U-Boot + `stock` MIBIB；合并大分区刷 `merged` U-Boot + `merged` MIBIB。
             配套 OpenWrt 固件见 tvliving/OpenWRT-CI 的 `QCB-XIAOMI-BE6500-PRO`。

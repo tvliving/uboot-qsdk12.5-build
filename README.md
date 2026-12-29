@@ -49,6 +49,8 @@
 | IPQ53xx | JDCloud BE6500              | jdcloud_re-cs-06  |                              |
 | IPQ53xx | JDCloud ER2                 | jdcloud_re-cs-08  | 待测试；MAC 位置未明确       |
 | IPQ53xx | Xiaomi BE3600 Pro (5/8 Ethernet ports) | xiaomi_be3600-pro | 该机型正式版可能有锁，若有锁则不要刷写此 U-Boot |
+| IPQ53xx | Xiaomi BE6500 Pro (stock partition) | xiaomi_be6500-pro-stock | 原厂默认双槽分区表（rootfs/rootfs_1） |
+| IPQ53xx | Xiaomi BE6500 Pro (merged partition) | xiaomi_be6500-pro-merged | 合并分区后大分区（rootfs 覆盖整片 UBI 区） |
 | IPQ60xx | AnySafe E1                  | anysafe_e1        | 待测试                        |
 | IPQ60xx | CMIOT AX18                  | cmiot_ax18        |                              |
 | IPQ60xx | GL.iNet AX1800              | glinet_gl-ax1800  | 待测试                        |
@@ -170,6 +172,8 @@ sudo ./build.sh install_deps
     jdcloud_re-cs-06          JDCloud BE6500
     jdcloud_re-cs-08          JDCloud ER2
     xiaomi_be3600-pro         Xiaomi BE3600 Pro (5/8 Ethernet ports)
+    xiaomi_be6500-pro-stock   Xiaomi BE6500 Pro (stock partition)
+    xiaomi_be6500-pro-merged  Xiaomi BE6500 Pro (merged partition)
 
   ipq60xx:
     anysafe_e1                AnySafe E1

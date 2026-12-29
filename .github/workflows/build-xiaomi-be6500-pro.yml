@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: MIT
+# 专属适配工作流：Xiaomi BE6500 Pro U-Boot（默认分区 + 合并大分区）
+name: Build Xiaomi BE6500 Pro U-Boot
+
+on:
+  workflow_dispatch:
+    inputs:
+      CREATE_RELEASE:
+        description: '发布到 GitHub Release'
+        required: true
+        type: boolean
+        default: true
+  push:
+    paths:
+      - 'build.sh'
+      - 'u-boot-2016/board/ipq5332/Kconfig'
+      - 'u-boot-2016/arch/arm/dts/Makefile'
+      - 'u-boot-2016/arch/arm/dts/ipq5332-xiaomi_be6500-pro-*.dts'
+      - 'u-boot-2016/configs/ipq5332_xiaomi_be6500_pro_*_defconfig'
+      - '.github/workflows/build-xiaomi-be6500-pro.yml'
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  build:
+    name: Xiaomi BE6500 Pro (stock + merged)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 修复脚本执行权限
+        run: chmod +x build.sh
+
+      - name: 安装编译依赖
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo ./build.sh install_deps
+          sudo -E systemctl daemon-reload
+          sudo -E timedatectl set-timezone "Asia/Shanghai"
+
+      - name: 检查编译依赖
+        run: ./build.sh check_deps
+
+      - name: 编译默认分区与合并大分区 U-Boot
+        run: |
+          source ./build.sh build xiaomi_be6500-pro
+          echo "RELEASE_VERSION=$_RELEASE_VERSION_" >> "$GITHUB_ENV"
+
+      - name: 校验产物
+        run: |
+          set -euo pipefail
+          DIR="./bin/${RELEASE_VERSION}"
+          ls -lh "$DIR"
+          for f in uboot-ipq53xx-xiaomi_be6500-pro-stock-*.bin \
+                   uboot-ipq53xx-xiaomi_be6500-pro-merged-*.bin; do
+            test -s "$DIR/$f"
+            sz=$(stat -c%s "$DIR/$f")
+            echo "校验 $f: $sz bytes"
+            [ "$sz" -le 655360 ] || { echo "::error::$f 超过 APPSBL 分区 640KiB"; exit 1; }
+          done
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: uboot-xiaomi-be6500-pro-${{ env.RELEASE_VERSION }}
+          path: ./bin/${{ env.RELEASE_VERSION }}/
+
+      - name: 发布到 GitHub Release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.CREATE_RELEASE }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: uboot-xiaomi-be6500-pro-${{ env.RELEASE_VERSION }}
+          name: Xiaomi BE6500 Pro U-Boot (stock + merged) ${{ env.RELEASE_VERSION }}
+          files: ./bin/${{ env.RELEASE_VERSION }}/*
+          body: |
+            Xiaomi BE6500 Pro（IPQ5332/AP-MI01.2，512MiB NAND）U-Boot：
+            - `xiaomi_be6500-pro-stock`：原厂默认双槽分区（rootfs/rootfs_1）
+            - `xiaomi_be6500-pro-merged`：合并分区后大分区（rootfs 覆盖整片 UBI 区）
+
+            配套 OpenWrt 固件见 tvliving/OpenWRT-CI 的 `QCB-XIAOMI-BE6500-PRO`。

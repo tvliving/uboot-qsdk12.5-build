@@ -1224,6 +1224,10 @@ build_targets() {
             log_echo "编译目标: 所有设备"
             devices=($(get_all_devices))
             ;;
+        "xiaomi_be6500-pro")
+            log_echo "编译目标: Xiaomi BE6500 Pro (默认分区 + 合并大分区)"
+            devices=(xiaomi_be6500-pro-stock xiaomi_be6500-pro-merged)
+            ;;
         *)
             # 检查是否为平台名
             if [ -n "$(get_platform_config "$target" "mbn_version")" ]; then

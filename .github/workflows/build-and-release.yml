@@ -50,6 +50,8 @@ on:
           - xiaomi_ax3600
           - xiaomi_ax9000
           - xiaomi_be3600-pro
+          - xiaomi_be6500-pro-stock
+          - xiaomi_be6500-pro-merged
           - zn_m2
         default: 'all'
       CREATE_RELEASE:

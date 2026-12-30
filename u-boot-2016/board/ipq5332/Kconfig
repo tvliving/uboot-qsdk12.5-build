@@ -106,3 +106,17 @@ config TARGET_IPQ5332_XIAOMI_BE6500_PRO_MERGED
       Enable support for Xiaomi BE6500 Pro with merged large partition
       layout (rootfs covering the whole UBI area).
 endif
+
+config TARGET_IPQ5332_XIAOMI_BE3600_2P5G_STOCK
+    bool "Xiaomi BE3600 2.5G RD15 (stock partition) board support"
+    default n
+    help
+      Enable support for Xiaomi BE3600 2.5G (RD15, AP-MI04.1-C2) with
+      stock dual-slot partition layout (rootfs/rootfs_1).
+
+config TARGET_IPQ5332_XIAOMI_BE3600_2P5G_MERGED
+    bool "Xiaomi BE3600 2.5G RD15 (merged partition) board support"
+    default n
+    help
+      Enable support for Xiaomi BE3600 2.5G (RD15, AP-MI04.1-C2) with
+      merged large partition layout (rootfs covering the whole UBI area).

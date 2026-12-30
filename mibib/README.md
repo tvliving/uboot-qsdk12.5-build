@@ -46,3 +46,13 @@
 - 专属构建工作流 `Build IPQ5018 Xiaomi Big-Partition U-Boot` 会在编译后一并复制对应 MIBIB，
   并用 `scripts/verify_release_assets.py` 校验大小与 CRC32，再按 SHA256 一致性发布 Release。
 
+## Xiaomi BE3600 2.5G (RD15, IPQ5332/AP-MI04.1-C2, 128MiB SPI-NAND)
+
+真机 `0:MIBIB` 位于 `0x00200000`（1 MiB），擦除块 128 KiB，格式同上（24 分区）。
+
+| 文件 | 对应分区布局 | 分区数 | rootfs 范围 |
+| --- | --- | --- | --- |
+| `mibib-xiaomi_be3600-2p5g-stock.bin` | 原厂默认双槽（rootfs / rootfs_1） | 24 | `0x01040000..0x03a40000`（42 MiB） + `0x03a40000..0x06440000`（42 MiB） |
+| `mibib-xiaomi_be3600-2p5g-merged.bin` | 合并大分区 | 20 | `0x01040000..0x08000000`（111.75 MiB） |
+
+真机 stock 双副本 CRC：`43150c2a` / `eee36cb7`；merged 双副本 CRC：`86342979` / `2bc249e4`。

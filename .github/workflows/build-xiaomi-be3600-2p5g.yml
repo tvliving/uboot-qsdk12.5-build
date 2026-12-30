@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: MIT
+# 专属适配工作流：Xiaomi BE3600 2.5G (RD15) U-Boot（默认分区 + 合并大分区）
+name: Build Xiaomi BE3600 2.5G (RD15) U-Boot
+
+on:
+  workflow_dispatch:
+    inputs:
+      CREATE_RELEASE:
+        description: '发布到 GitHub Release'
+        required: true
+        type: boolean
+        default: true
+  push:
+    paths:
+      - 'build.sh'
+      - 'u-boot-2016/board/ipq5332/Kconfig'
+      - 'u-boot-2016/arch/arm/dts/Makefile'
+      - 'u-boot-2016/arch/arm/dts/ipq5332-xiaomi_be3600-2p5g-*.dts'
+      - 'u-boot-2016/configs/ipq5332_xiaomi_be3600_2p5g_*_defconfig'
+      - '.github/workflows/build-xiaomi-be6500-pro.yml'
+      - 'mibib/mibib-xiaomi_be3600-2p5g-*.bin'
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  build:
+    name: Xiaomi BE3600 2.5G (RD15) (stock + merged)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 修复脚本执行权限
+        run: chmod +x build.sh
+
+      - name: 安装编译依赖
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo ./build.sh install_deps
+          sudo -E systemctl daemon-reload
+          sudo -E timedatectl set-timezone "Asia/Shanghai"
+
+      - name: 检查编译依赖
+        run: ./build.sh check_deps
+
+      - name: 编译默认分区与合并大分区 U-Boot
+        run: |
+          source ./build.sh build xiaomi_be3600-2p5g
+          echo "RELEASE_VERSION=$_RELEASE_VERSION_" >> "$GITHUB_ENV"
+
+      - name: 校验产物
+        run: |
+          set -euo pipefail
+          DIR="./bin/${RELEASE_VERSION}"
+          cp mibib/mibib-xiaomi_be3600-2p5g-stock.bin \
+             "$DIR/mibib-xiaomi_be3600-2p5g-stock-${RELEASE_VERSION}.bin"
+          cp mibib/mibib-xiaomi_be3600-2p5g-merged.bin \
+             "$DIR/mibib-xiaomi_be3600-2p5g-merged-${RELEASE_VERSION}.bin"
+          ls -lh "$DIR"
+          for f in "$DIR"/uboot-ipq53xx-xiaomi_be3600-2p5g-stock-*.bin \
+                   "$DIR"/uboot-ipq53xx-xiaomi_be3600-2p5g-merged-*.bin; do
+            test -s "$f"
+            sz=$(stat -c%s "$f")
+            echo "校验 $(basename "$f"): $sz bytes"
+            [ "$sz" -le 1048576 ] || { echo "::error::$(basename "$f") 超过 APPSBL 分区 1MiB"; exit 1; }
+          done
+          for f in "$DIR"/mibib-xiaomi_be3600-2p5g-*.bin; do
+            test -s "$f"
+            sz=$(stat -c%s "$f")
+            echo "校验 $(basename "$f"): $sz bytes"
+            [ "$sz" -eq 1048576 ] || { echo "::error::$(basename "$f") MIBIB 必须为 1048576 bytes"; exit 1; }
+          done
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: uboot-xiaomi-be6500-pro-${{ env.RELEASE_VERSION }}
+          path: ./bin/${{ env.RELEASE_VERSION }}/
+
+      - name: 发布到 GitHub Release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.CREATE_RELEASE }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: uboot-xiaomi-be6500-pro-${{ env.RELEASE_VERSION }}
+          name: Xiaomi BE3600 2.5G (RD15) U-Boot (stock + merged) ${{ env.RELEASE_VERSION }}
+          files: ./bin/${{ env.RELEASE_VERSION }}/*
+          body: |
+            Xiaomi BE3600 2.5G (RD15)（IPQ5332/AP-MI01.2，128MiB NAND）U-Boot：
+            - `xiaomi_be3600-2p5g-stock`：原厂默认双槽分区（rootfs/rootfs_1）
+            - `xiaomi_be3600-2p5g-merged`：合并分区后大分区（rootfs 覆盖整片 UBI 区）
+            - `mibib-xiaomi_be3600-2p5g-stock`：真机导出的原厂 0:MIBIB 分区表（24 项）
+            - `mibib-xiaomi_be3600-2p5g-merged`：合并分区 MIBIB（20 项，rootfs 0x01040000..0x08000000）
+
+            默认分区刷 `stock` U-Boot + `stock` MIBIB；合并大分区刷 `merged` U-Boot + `merged` MIBIB。
+            配套 OpenWrt 固件见 tvliving/OpenWRT-CI 的 `QCB-XIAOMI-BE3600-2P5G`。

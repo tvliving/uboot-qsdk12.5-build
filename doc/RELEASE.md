@@ -5,6 +5,8 @@
 | IPQ53xx | Xiaomi BE3600 Pro (5/8 Ethernet ports) | xiaomi_be3600-pro | 该机型正式版可能有锁，若有锁则不要刷写此 U-Boot        |
 | IPQ53xx | Xiaomi BE6500 Pro (stock partition)      | xiaomi_be6500-pro-stock | 原厂默认双槽分区表（rootfs/rootfs_1） |
 | IPQ53xx | Xiaomi BE6500 Pro (merged partition)     | xiaomi_be6500-pro-merged | 合并分区后大分区（rootfs 覆盖整片 UBI 区） |
+| IPQ53xx | Xiaomi BE3600 2.5G RD15 (stock partition)     | xiaomi_be3600-2p5g-stock | 原厂默认双槽分区（rootfs/rootfs_1） |
+| IPQ53xx | Xiaomi BE3600 2.5G RD15 (merged partition)     | xiaomi_be3600-2p5g-merged | 合并分区后大分区（rootfs 覆盖整片 UBI 区） |
 
 Xiaomi BE6500 Pro Release 同时附带 `mibib-xiaomi_be6500-pro-stock.bin` 与 `mibib-xiaomi_be6500-pro-merged.bin` 分区表（见 `mibib/README.md`）。
 | IPQ50xx | Xiaomi AX3000T v2 (big partition)    | xiaomi_ax3000t-v2-bigpart | 大分区（原厂分区表 + 整片 UBI），LED 为 PWM，U-Boot 中仅保留电源灯 GPIO 示意 |

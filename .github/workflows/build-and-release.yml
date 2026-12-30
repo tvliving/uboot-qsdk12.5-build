@@ -103,6 +103,10 @@ jobs:
 
           echo "RELEASE_VERSION=$_RELEASE_VERSION_" >> $GITHUB_ENV
 
+      - name: 校验构建产物
+        run: |
+          python3 scripts/verify_release_assets.py "./bin/${RELEASE_VERSION}"
+
       - name: 上传构建产物
         uses: actions/upload-artifact@v7.0.1
         with:
@@ -111,11 +115,18 @@ jobs:
             ./bin/${{ env.RELEASE_VERSION }}/
             !./bin/${{ env.RELEASE_VERSION }}/uboot-all-*.zip
 
-      - name: 发布到 GitHub Release
+      - name: 发布到 GitHub Release（SHA256 一致性校验）
         if: env.CREATE_RELEASE == 'true'
-        uses: softprops/action-gh-release@v3.0.2
-        with:
-          tag_name: ${{ env.RELEASE_VERSION }}
-          files: ./bin/${{ env.RELEASE_VERSION }}/*
-          body_path: ./bin/${{ env.RELEASE_VERSION }}/release-${{ env.RELEASE_VERSION }}.md
-          prerelease: ${{ env.PRERELEASE == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          DIR="./bin/${RELEASE_VERSION}"
+          bash scripts/publish_release_verified.sh "$DIR" \
+            "${RELEASE_VERSION}" \
+            "$DIR/release-${RELEASE_VERSION}.md"
+          if [ "${PRERELEASE}" = "true" ]; then
+            gh api -X PATCH "repos/${GH_REPO}/releases/tags/${RELEASE_VERSION}" -F prerelease=true
+          fi
+

@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: MIT
+# 专属适配工作流：Xiaomi AX3000T v2 / Xiaomi AX6000 / Redmi AX5400 大分区 U-Boot + MIBIB
+name: Build IPQ5018 Xiaomi Big-Partition U-Boot
+
+on:
+  workflow_dispatch:
+    inputs:
+      CREATE_RELEASE:
+        description: '发布到 GitHub Release'
+        required: true
+        type: boolean
+        default: true
+  push:
+    paths:
+      - 'build.sh'
+      - 'u-boot-2016/board/ipq5018/Kconfig'
+      - 'u-boot-2016/arch/arm/dts/Makefile'
+      - 'u-boot-2016/arch/arm/dts/ipq5018-xiaomi_ax3000t-v2-bigpart.dts'
+      - 'u-boot-2016/arch/arm/dts/ipq5018-xiaomi_ax6000-*.dts'
+      - 'u-boot-2016/arch/arm/dts/ipq5018-redmi-ax5400-*.dts'
+      - 'u-boot-2016/configs/ipq5018_xiaomi_ax3000t_v2_bigpart_defconfig'
+      - 'u-boot-2016/configs/ipq5018_xiaomi_ax6000_*_defconfig'
+      - 'u-boot-2016/configs/ipq5018_redmi_ax5400_*_defconfig'
+      - 'mibib/mibib-xiaomi_ax3000t-v2-bigpart.bin'
+      - 'mibib/mibib-xiaomi_ax6000-merged.bin'
+      - 'mibib/mibib-redmi_ax5400-merged.bin'
+      - 'scripts/verify_release_assets.py'
+      - 'scripts/publish_release_verified.sh'
+      - '.github/workflows/build-ipq5018-bigpart.yml'
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  build:
+    name: IPQ5018 Xiaomi AX3000T v2 / AX6000 / AX5400
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 修复脚本执行权限
+        run: chmod +x build.sh scripts/publish_release_verified.sh
+
+      - name: 安装编译依赖
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo ./build.sh install_deps
+          sudo -E systemctl daemon-reload
+          sudo -E timedatectl set-timezone "Asia/Shanghai"
+
+      - name: 检查编译依赖
+        run: ./build.sh check_deps
+
+      - name: 编译三个机型（大分区 + 原厂双槽）
+        run: |
+          source ./build.sh build ipq5018-xiaomi-bigpart
+          echo "RELEASE_VERSION=$_RELEASE_VERSION_" >> "$GITHUB_ENV"
+
+      - name: 复制大分区 MIBIB 并校验构建产物
+        run: |
+          set -euo pipefail
+          DIR="./bin/${RELEASE_VERSION}"
+          for target in xiaomi_ax3000t-v2-bigpart xiaomi_ax6000-merged redmi_ax5400-merged; do
+            cp "mibib/mibib-${target}.bin" \
+               "$DIR/mibib-${target}-${RELEASE_VERSION}.bin"
+          done
+          python3 scripts/verify_release_assets.py "$DIR"
+          ls -lh "$DIR"
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: uboot-ipq5018-xiaomi-bigpart-${{ env.RELEASE_VERSION }}
+          path: ./bin/${{ env.RELEASE_VERSION }}/
+
+      - name: 发布到 GitHub Release（SHA256 一致性校验）
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.CREATE_RELEASE }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          DIR="./bin/${RELEASE_VERSION}"
+          bash scripts/publish_release_verified.sh "$DIR" \
+            "uboot-ipq5018-xiaomi-bigpart-${RELEASE_VERSION}" \
+            "$DIR/release-${RELEASE_VERSION}.md"

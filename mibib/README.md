@@ -29,3 +29,20 @@
 已全部并入该大分区。
 
 需搭配 U-Boot `xiaomi_be6500-pro-merged` 与 OpenWrt `IPQ53XX-BE6500-PRO-MERGED` 使用。
+
+## IPQ5018 小米三机型大分区 MIBIB（128 MiB NAND）
+
+| 文件 | 对应 U-Boot 目标 | 分区数 | rootfs 范围 |
+| --- | --- | --- | --- |
+| `mibib-xiaomi_ax3000t-v2-bigpart.bin` | `xiaomi_ax3000t-v2-bigpart` | 19 | `0x0A80000..0x8000000`（117.5 MiB） |
+| `mibib-xiaomi_ax6000-merged.bin` | `xiaomi_ax6000-merged` | 19 | `0x0A80000..0x8000000`（117.5 MiB） |
+| `mibib-redmi_ax5400-merged.bin` | `redmi_ax5400-merged` | 19 | `0x0A80000..0x8000000`（117.5 MiB） |
+
+- 三款机型（AX3000T v2 / RD03v2、AX6000 / RA72、Redmi AX5400 / RA74）均为 IPQ5018 + 128 MiB SPI-NAND，
+  前 18 个引导/保留分区完全一致（合计 `0x0A80000`），第 19 项为合并后的单一 `rootfs`（`0x3AC` 个 128 KiB 块）。
+- 分区表依据上述机型真机 `/proc/mtd`（原厂 + OpenWrt 大分区）实测数据构造，二进制格式与 BE6500 Pro MIBIB v4
+  完全一致（双副本、主/分区/属性/CRC 头、MSB-first CRC32 `0x04C11DB7`），可用 `gen_ipq5018_bigpart.py` 复现，
+  双副本 CRC：`239d7312` / `8e6b138f`。
+- 专属构建工作流 `Build IPQ5018 Xiaomi Big-Partition U-Boot` 会在编译后一并复制对应 MIBIB，
+  并用 `scripts/verify_release_assets.py` 校验大小与 CRC32，再按 SHA256 一致性发布 Release。
+

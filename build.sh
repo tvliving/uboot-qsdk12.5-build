@@ -1228,6 +1228,10 @@ build_targets() {
             log_echo "编译目标: Xiaomi BE6500 Pro (默认分区 + 合并大分区)"
             devices=(xiaomi_be6500-pro-stock xiaomi_be6500-pro-merged)
             ;;
+        "ipq5018-xiaomi-bigpart")
+            log_echo "编译目标: Xiaomi AX3000T v2 / AX6000 / Redmi AX5400 (大分区 + 原厂双槽)"
+            devices=(xiaomi_ax3000t-v2-bigpart xiaomi_ax6000-merged xiaomi_ax6000-stock redmi_ax5400-merged redmi_ax5400-stock)
+            ;;
         *)
             # 检查是否为平台名
             if [ -n "$(get_platform_config "$target" "mbn_version")" ]; then
@@ -1285,6 +1289,12 @@ build_targets() {
 
     # 压缩输出目录（仅在 GitHub Actions 环境下）
     compress_output_directory "$output_dir" "$release_version"
+
+    # 有设备编译失败时绝不返回成功，避免发布残缺/占位产物
+    if [ "$fail_count" -gt 0 ]; then
+        log_echo "错误: $fail_count 个设备编译失败，拒绝发布残缺产物"
+        return 1
+    fi
 
     return 0
 }
@@ -1414,3 +1424,4 @@ main() {
 
 # 脚本入口
 main "$@"
+

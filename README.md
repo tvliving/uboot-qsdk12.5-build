@@ -53,6 +53,8 @@
 | IPQ53xx | Xiaomi BE6500 Pro (merged partition) | xiaomi_be6500-pro-merged | 合并分区后大分区（rootfs 覆盖整片 UBI 区） |
 
 > Xiaomi BE6500 Pro 的分区表二进制见 [`mibib/`](mibib/README.md)：`mibib-xiaomi_be6500-pro-stock.bin`（真机原厂 29 项）与 `mibib-xiaomi_be6500-pro-merged.bin`（合并大分区 20 项），专属构建工作流为 `Build Xiaomi BE6500 Pro U-Boot`。
+>
+> Xiaomi AX3000T v2 / AX6000 / Redmi AX5400 的大分区 MIBIB 见 [`mibib/`](mibib/README.md)：`mibib-xiaomi_ax3000t-v2-bigpart.bin`、`mibib-xiaomi_ax6000-merged.bin`、`mibib-redmi_ax5400-merged.bin`（19 项，rootfs `0x0A80000..0x8000000`），专属构建工作流为 `Build IPQ5018 Xiaomi Big-Partition U-Boot`，Release 发布前会校验 U-Boot 与 MIBIB 大小/CRC32 及 SHA256 一致性。
 | IPQ60xx | AnySafe E1                  | anysafe_e1        | 待测试                        |
 | IPQ60xx | CMIOT AX18                  | cmiot_ax18        |                              |
 | IPQ60xx | GL.iNet AX1800              | glinet_gl-ax1800  | 待测试                        |
@@ -230,3 +232,4 @@ Fork 本仓库后，在 GitHub Actions 中手动触发“构建并发布”工�
 - [qsdk/u-boot-2016](https://git.codelinaro.org/clo/qsdk/oss/boot/u-boot-2016/-/tree/NHSS.QSDK.12.5?ref_type=heads)
 - [Yuzhii0718/bl-mt798x-dhcpd](https://github.com/Yuzhii0718/bl-mt798x-dhcpd)
 - [1980490718/u-boot-2016](https://github.com/1980490718/u-boot-2016)
+

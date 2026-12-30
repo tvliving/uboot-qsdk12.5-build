@@ -49,7 +49,7 @@
 			drvstr = <GPIO_8MA>;
 			pull = <GPIO_PULL_UP>;
 			oe = <GPIO_OE_DISABLE>;
-			active_level = <GPIO_ACTIVE_HIGH>;
+			active_level = <GPIO_ACTIVE_LOW>;
 		};
 
 		mesh {
@@ -58,7 +58,7 @@
 			drvstr = <GPIO_8MA>;
 			pull = <GPIO_PULL_UP>;
 			oe = <GPIO_OE_DISABLE>;
-			active_level = <GPIO_ACTIVE_HIGH>;
+			active_level = <GPIO_ACTIVE_LOW>;
 		};
 	};
 

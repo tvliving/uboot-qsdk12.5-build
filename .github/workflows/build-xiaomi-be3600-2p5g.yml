@@ -17,7 +17,7 @@ on:
       - 'u-boot-2016/arch/arm/dts/Makefile'
       - 'u-boot-2016/arch/arm/dts/ipq5332-xiaomi_be3600-2p5g-*.dts'
       - 'u-boot-2016/configs/ipq5332_xiaomi_be3600_2p5g_*_defconfig'
-      - '.github/workflows/build-xiaomi-be6500-pro.yml'
+      - '.github/workflows/build-xiaomi-be3600-2p5g.yml'
       - 'mibib/mibib-xiaomi_be3600-2p5g-*.bin'
 
 permissions:
@@ -78,18 +78,18 @@ jobs:
       - name: 上传构建产物
         uses: actions/upload-artifact@v4
         with:
-          name: uboot-xiaomi-be6500-pro-${{ env.RELEASE_VERSION }}
+          name: uboot-xiaomi-be3600-2p5g-${{ env.RELEASE_VERSION }}
           path: ./bin/${{ env.RELEASE_VERSION }}/
 
       - name: 发布到 GitHub Release
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.CREATE_RELEASE }}
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: uboot-xiaomi-be6500-pro-${{ env.RELEASE_VERSION }}
+          tag_name: uboot-xiaomi-be3600-2p5g-${{ env.RELEASE_VERSION }}
           name: Xiaomi BE3600 2.5G (RD15) U-Boot (stock + merged) ${{ env.RELEASE_VERSION }}
           files: ./bin/${{ env.RELEASE_VERSION }}/*
           body: |
-            Xiaomi BE3600 2.5G (RD15)（IPQ5332/AP-MI01.2，128MiB NAND）U-Boot：
+            Xiaomi BE3600 2.5G (RD15)（IPQ5332/AP-MI04.1-C2，128MiB NAND）U-Boot：
             - `xiaomi_be3600-2p5g-stock`：原厂默认双槽分区（rootfs/rootfs_1）
             - `xiaomi_be3600-2p5g-merged`：合并分区后大分区（rootfs 覆盖整片 UBI 区）
             - `mibib-xiaomi_be3600-2p5g-stock`：真机导出的原厂 0:MIBIB 分区表（24 项）

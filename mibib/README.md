@@ -56,3 +56,12 @@
 | `mibib-xiaomi_be3600-2p5g-merged.bin` | 合并大分区 | 20 | `0x01040000..0x08000000`（111.75 MiB） |
 
 真机 stock 双副本 CRC：`43150c2a` / `eee36cb7`；merged 双副本 CRC：`86342979` / `2bc249e4`。
+
+## Xiaomi BE3600 Pro (RN01, IPQ5332/AP-MI04.1-C2, 128MiB SPI-NAND)
+
+真机 0:MIBIB 与 BE3600 2.5G (RD15) 字节完全一致（主副本 CRC `0x43150c2a`、备副本 `0xeee36cb7`）。
+
+| 文件 | 说明 | 分区数 | rootfs 范围 |
+| --- | --- | --- | --- |
+| `mibib-xiaomi_be3600-pro-rn01-stock.bin` | 原厂默认双槽 | 24 | `0x01040000..0x03a40000`（42 MiB） + `0x03a40000..0x06440000`（42 MiB） |
+| `mibib-xiaomi_be3600-pro-rn01-merged.bin` | 合并大分区 | 20 | `0x01040000..0x08000000`（111.75 MiB） |

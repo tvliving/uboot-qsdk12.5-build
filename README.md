@@ -237,3 +237,6 @@ Fork 本仓库后，在 GitHub Actions 中手动触发“构建并发布”工�
 - [Yuzhii0718/bl-mt798x-dhcpd](https://github.com/Yuzhii0718/bl-mt798x-dhcpd)
 - [1980490718/u-boot-2016](https://github.com/1980490718/u-boot-2016)
 
+
+| IPQ53xx | Xiaomi BE3600 Pro RN01 (stock partition) | xiaomi_be3600-pro-rn01-stock | 原厂默认双槽分区（rootfs/rootfs_1，machid 0x8060007） |
+| IPQ53xx | Xiaomi BE3600 Pro RN01 (merged partition) | xiaomi_be3600-pro-rn01-merged | 合并分区后大分区（rootfs 覆盖整片 UBI 区） |

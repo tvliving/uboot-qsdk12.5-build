@@ -81,6 +81,8 @@ DEVICE_LIST=(
     "ipq53xx:xiaomi_be6500-pro-merged:ipq5332_xiaomi_be6500_pro_merged:Xiaomi BE6500 Pro (merged partition)"
     "ipq53xx:xiaomi_be3600-2p5g-stock:ipq5332_xiaomi_be3600_2p5g_stock:Xiaomi BE3600 2.5G RD15 (stock partition)"
     "ipq53xx:xiaomi_be3600-2p5g-merged:ipq5332_xiaomi_be3600_2p5g_merged:Xiaomi BE3600 2.5G RD15 (merged partition)"
+    "ipq53xx:xiaomi_be3600-pro-rn01-stock:ipq5332_xiaomi_be3600_pro_rn01_stock:Xiaomi BE3600 Pro RN01 (stock partition)"
+    "ipq53xx:xiaomi_be3600-pro-rn01-merged:ipq5332_xiaomi_be3600_pro_rn01_merged:Xiaomi BE3600 Pro RN01 (merged partition)"
     "ipq60xx:anysafe_e1:ipq6018_anysafe_e1:AnySafe E1"
     "ipq60xx:cmiot_ax18:ipq6018_cmiot_ax18:CMIOT AX18"
     "ipq60xx:glinet_gl-ax1800:ipq6018_glinet_gl_ax1800:GL.iNet AX1800"
@@ -1233,6 +1235,10 @@ build_targets() {
         "xiaomi_be3600-2p5g")
             log_echo "编译目标: Xiaomi BE3600 2.5G RD15 (默认分区 + 合并大分区)"
             devices=(xiaomi_be3600-2p5g-stock xiaomi_be3600-2p5g-merged)
+            ;;
+        "xiaomi_be3600-pro-rn01")
+            log_echo "编译目标: Xiaomi BE3600 Pro RN01 (默认分区 + 合并大分区)"
+            devices=(xiaomi_be3600-pro-rn01-stock xiaomi_be3600-pro-rn01-merged)
             ;;
         "ipq5018-xiaomi-bigpart")
             log_echo "编译目标: Xiaomi AX3000T v2 / AX6000 / Redmi AX5400 (大分区 + 原厂双槽)"

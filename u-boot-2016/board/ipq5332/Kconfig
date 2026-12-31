@@ -120,3 +120,17 @@ config TARGET_IPQ5332_XIAOMI_BE3600_2P5G_MERGED
     help
       Enable support for Xiaomi BE3600 2.5G (RD15, AP-MI04.1-C2) with
       merged large partition layout (rootfs covering the whole UBI area).
+
+config TARGET_IPQ5332_XIAOMI_BE3600_PRO_RN01_STOCK
+    bool "Xiaomi BE3600 Pro RN01 (stock partition) board support"
+    depends on ARCH_IPQ5332
+    help
+      Enable support for Xiaomi BE3600 Pro RN01 (AP-MI04.1-C2, machid 0x8060007)
+      with stock dual-slot partition layout.
+
+config TARGET_IPQ5332_XIAOMI_BE3600_PRO_RN01_MERGED
+    bool "Xiaomi BE3600 Pro RN01 (merged partition) board support"
+    depends on ARCH_IPQ5332
+    help
+      Enable support for Xiaomi BE3600 Pro RN01 (AP-MI04.1-C2, machid 0x8060007)
+      with merged large rootfs partition layout.

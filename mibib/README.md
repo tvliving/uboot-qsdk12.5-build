@@ -65,3 +65,7 @@
 | --- | --- | --- | --- |
 | `mibib-xiaomi_be3600-pro-rn01-stock.bin` | 原厂默认双槽 | 24 | `0x01040000..0x03a40000`（42 MiB） + `0x03a40000..0x06440000`（42 MiB） |
 | `mibib-xiaomi_be3600-pro-rn01-merged.bin` | 合并大分区 | 20 | `0x01040000..0x08000000`（111.75 MiB） |
+
+### Xiaomi BE3600 标准版 (RD16)
+- `mibib-xiaomi_be3600-rd16-stock.bin`：真机 `0:MIBIB` 原厂备份（24 项，双副本 CRC32 校验通过）。
+- `mibib-xiaomi_be3600-rd16-merged.bin`：合并大分区（20 项，rootfs 0x01040000..0x08000000；属性表容量按 1KiB/页 = 128 LEB/块修正）。

@@ -240,3 +240,12 @@ Fork 本仓库后，在 GitHub Actions 中手动触发“构建并发布”工�
 
 | IPQ53xx | Xiaomi BE3600 Pro RN01 (stock partition) | xiaomi_be3600-pro-rn01-stock | 原厂默认双槽分区（rootfs/rootfs_1，machid 0x8060007） |
 | IPQ53xx | Xiaomi BE3600 Pro RN01 (merged partition) | xiaomi_be3600-pro-rn01-merged | 合并分区后大分区（rootfs 覆盖整片 UBI 区） |
+
+## Xiaomi BE3600 标准版 (RD16) U-Boot / MIBIB
+
+真机（IPQ5332/AP-MI04.1-C2, machid 0x8060007, 128MiB ESMT GD5F1GM7REYIG SPI-NAND）适配，
+独立工作流 `.github/workflows/build-xiaomi-be3600-rd16.yml`，目标 `xiaomi_be3600-rd16`：
+- `xiaomi_be3600-rd16-stock`：默认双槽分区 U-Boot，配套 `mibib-xiaomi_be3600-rd16-stock.bin`（真机原厂 MIBIB）；
+- `xiaomi_be3600-rd16-merged`：合并大分区 U-Boot，配套 `mibib-xiaomi_be3600-rd16-merged.bin`（rootfs 0x01040000..0x08000000，rootfs attr 容量按 1KiB/页修正并双副本 CRC32 校验）。
+默认分区刷 stock U-Boot + stock MIBIB；合并大分区刷 merged U-Boot + merged MIBIB。
+配套 OpenWrt 固件见 `tvliving/OpenWRT-CI` 的 `QCB-XIAOMI-BE3600-RD16`。

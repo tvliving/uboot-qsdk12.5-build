@@ -51,7 +51,16 @@
 
 #define CONFIG_SYS_BOOTM_LEN		(200 << 20)
 
+/* Xiaomi BE3600 2.5G (RD15) factory 0:APPSBLENV is a 64 KiB env image
+ * (u-boot env CRC computed over 65532 bytes). Match that layout so the
+ * real Xiaomi env / bootipq env is accepted instead of falling back to
+ * the compiled default environment. */
+#if defined(CONFIG_TARGET_IPQ5332_XIAOMI_BE3600_2P5G_STOCK) || \
+    defined(CONFIG_TARGET_IPQ5332_XIAOMI_BE3600_2P5G_MERGED)
+#define CONFIG_ENV_SIZE_MAX			(64 << 10) /* 64 KB, Xiaomi RD15 */
+#else
 #define CONFIG_ENV_SIZE_MAX			(256 << 10) /* 256 KB */
+#endif
 
 /*
  * Enable MIBIB reload

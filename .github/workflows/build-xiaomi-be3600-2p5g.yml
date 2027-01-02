@@ -14,6 +14,7 @@ on:
     paths:
       - 'build.sh'
       - 'u-boot-2016/board/ipq5332/Kconfig'
+      - 'u-boot-2016/include/configs/ipq5332.h'
       - 'u-boot-2016/arch/arm/dts/Makefile'
       - 'u-boot-2016/arch/arm/dts/ipq5332-xiaomi_be3600-2p5g-*.dts'
       - 'u-boot-2016/configs/ipq5332_xiaomi_be3600_2p5g_*_defconfig'

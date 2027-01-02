@@ -260,11 +260,12 @@
 			};
 		};
 
-		/* RP02 defaults; RP01 remaps these entries before PPE init. */
+		/* RD15: YT9215S switch is driven by Linux DSA (CONFIG_NET_DSA_YT92XX);
+ * U-Boot has no YT9215S driver, so skip Realtek RTL8372N cold init. */
 		port_phyinfo {
 			port@0 {
 				phy_address = <0x0>;
-				phy_type = <RTL8372N_SWITCH_TYPE>;
+				phy_type = <UNUSED_PHY_TYPE>;
 				uniphy_id = <0>;
 				uniphy_mode = <PORT_WRAPPER_USXGMII>;
 				forced-speed = <2500>;
@@ -272,7 +273,7 @@
 			};
 			port@1 {
 				phy_address = <0x1d>;
-				phy_type = <RTL8372N_SWITCH_TYPE>;
+				phy_type = <UNUSED_PHY_TYPE>;
 				uniphy_id = <1>;
 				uniphy_mode = <PORT_WRAPPER_USXGMII>;
 				forced-speed = <2500>;

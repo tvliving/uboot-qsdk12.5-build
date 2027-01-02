@@ -121,4 +121,16 @@ config TARGET_IPQ5018_REDMI_AX5400_STOCK
 	default n
     help
 	  Enable support for Redmi AX5400 (stock partition) (stock partition)
+
+config TARGET_IPQ5018_XIAOMI_AX3000E_RN07_STOCK
+    bool "Xiaomi AX3000E RN07 (stock partition) board support"
+	default n
+    help
+	  Enable support for Xiaomi AX3000E RN07 (stock partition)
+
+config TARGET_IPQ5018_XIAOMI_AX3000E_RN07_MERGED
+    bool "Xiaomi AX3000E RN07 (merged partition) board support"
+	default n
+    help
+	  Enable support for Xiaomi AX3000E RN07 (merged partition)
 endif

@@ -42,7 +42,15 @@
 
 #define CONFIG_SYS_BOOTM_LEN		(200 << 20)
 
+/* Xiaomi AX3000E RN07 factory 0:APPSBLENV is a 64 KiB env image
+ * (hdr_crc = crc32 over 65532 bytes). Match it so the real Xiaomi /
+ * bootipq env is accepted instead of falling back to default env. */
+#if defined(CONFIG_TARGET_IPQ5018_XIAOMI_AX3000E_RN07_STOCK) || \
+    defined(CONFIG_TARGET_IPQ5018_XIAOMI_AX3000E_RN07_MERGED)
+#define CONFIG_ENV_SIZE_MAX			(64 << 10) /* 64 KB, Xiaomi RN07 */
+#else
 #define CONFIG_ENV_SIZE_MAX			(256 << 10) /* 256 KB */
+#endif
 
 /*
 * PSCI Calls enable

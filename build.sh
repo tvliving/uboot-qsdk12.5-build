@@ -70,6 +70,8 @@ DEVICE_LIST=(
     "ipq50xx:cucc_vs010:ipq5018_cucc_vs010:CUCC VS010"
     "ipq50xx:jdcloud_ax3000:ipq5018_jdcloud_ax3000:JDCloud AX3000"
     "ipq50xx:xiaomi_ax3000t-v2-bigpart:ipq5018_xiaomi_ax3000t_v2_bigpart:Xiaomi AX3000T v2 (big partition)"
+    "ipq50xx:xiaomi_ax3000e-rn07-stock:ipq5018_xiaomi_ax3000e_rn07_stock:Xiaomi AX3000E RN07 (stock partition)"
+    "ipq50xx:xiaomi_ax3000e-rn07-merged:ipq5018_xiaomi_ax3000e_rn07_merged:Xiaomi AX3000E RN07 (merged partition)"
     "ipq50xx:xiaomi_ax6000-merged:ipq5018_xiaomi_ax6000_merged:Xiaomi AX6000 (merged partition)"
     "ipq50xx:xiaomi_ax6000-stock:ipq5018_xiaomi_ax6000_stock:Xiaomi AX6000 (stock partition)"
     "ipq50xx:redmi_ax5400-merged:ipq5018_redmi_ax5400_merged:Redmi AX5400 (merged partition)"
@@ -1245,6 +1247,10 @@ build_targets() {
         "xiaomi_be3600-rd16")
             log_echo "编译目标: Xiaomi BE3600 标准版 RD16 (默认分区 + 合并大分区)"
             devices=(xiaomi_be3600-rd16-stock xiaomi_be3600-rd16-merged)
+            ;;
+        "xiaomi_ax3000e-rn07")
+            log_echo "编译目标: Xiaomi AX3000E RN07 (默认分区 + 合并大分区)"
+            devices=(xiaomi_ax3000e-rn07-stock xiaomi_ax3000e-rn07-merged)
             ;;
         "ipq5018-xiaomi-bigpart")
             log_echo "编译目标: Xiaomi AX3000T v2 / AX6000 / Redmi AX5400 (大分区 + 原厂双槽)"

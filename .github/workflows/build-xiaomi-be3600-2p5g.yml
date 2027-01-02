@@ -28,7 +28,7 @@ permissions:
 jobs:
   build:
     name: Xiaomi BE3600 2.5G (RD15) (stock + merged)
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - name: 检出代码
